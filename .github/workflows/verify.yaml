@@ -1,29 +1,48 @@
-name: railway_rtl verification
+name: Railway RTL Verification
+
 on: [push, workflow_dispatch]
+
 permissions:
   contents: read
+
 jobs:
   lint:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y verilator
-      - run: verilator --lint-only -Wall -Wno-fatal --top-module rv32i_core -Irtl rtl/*.v
+
+      - name: Install Verilator
+        run: sudo apt-get update && sudo apt-get install -y verilator
+
+      - name: RTL linting
+        run: verilator --lint-only -Wall -Wno-fatal --top-module railway_signal_system -Irtl rtl/*.v
+
   simulation:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y iverilog
-      - name: Run four program tests
+
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+
+      - name: Compile RTL and testbench
+        run: |
+          mkdir -p build
+          iverilog -g2012 -Wall -s railway_signal_tb -o build/railway.vvp rtl/railway.v tb/railway_tb.v
+
+      - name: Run self-checking testbench
         shell: bash
-        run: bash run_tests.sh | tee simulation.log
+        run: |
+          set -o pipefail
+          vvp build/railway.vvp | tee simulation.log
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: railway-simulation
           path: |
             simulation.log
-            build/*.vcd
+            railway.vcd
 
   physical_design:
     needs: [lint, simulation]
