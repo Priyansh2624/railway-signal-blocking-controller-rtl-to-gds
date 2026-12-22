@@ -1,0 +1,457 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog railway.v; hierarchy -check -top railway_signal_system; proc; opt -nosdff -nodffe; fsm_detect; fsm_extract; fsm_info; fsm_export -origenc -o railway_fsm.kiss2' --
+
+1. Executing Verilog-2005 frontend: railway.v
+Parsing Verilog input from `railway.v' to AST representation.
+Generating RTLIL representation for module `\railway_signal_system'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \railway_signal_system
+
+2.2. Analyzing design hierarchy..
+Top module:  \railway_signal_system
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$railway.v:214$26 in module railway_signal_system.
+Marked 1 switch rules as full_case in process $proc$railway.v:214$26 in module railway_signal_system.
+Removed 1 dead cases from process $proc$railway.v:82$13 in module railway_signal_system.
+Marked 26 switch rules as full_case in process $proc$railway.v:82$13 in module railway_signal_system.
+Marked 3 switch rules as full_case in process $proc$railway.v:56$3 in module railway_signal_system.
+Marked 1 switch rules as full_case in process $proc$railway.v:44$1 in module railway_signal_system.
+Removed a total of 2 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 3 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 1 switch.
+<suppressed ~31 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\railway_signal_system.$proc$railway.v:214$26'.
+     1/1: { $1\signal_loop[1:0] $1\signal_main[1:0] }
+Creating decoders for process `\railway_signal_system.$proc$railway.v:82$13'.
+     1/26: $26\next_state[2:0]
+     2/26: $25\next_state[2:0]
+     3/26: $24\next_state[2:0]
+     4/26: $23\next_state[2:0]
+     5/26: $22\next_state[2:0]
+     6/26: $21\next_state[2:0]
+     7/26: $20\next_state[2:0]
+     8/26: $19\next_state[2:0]
+     9/26: $18\next_state[2:0]
+    10/26: $17\next_state[2:0]
+    11/26: $16\next_state[2:0]
+    12/26: $15\next_state[2:0]
+    13/26: $14\next_state[2:0]
+    14/26: $13\next_state[2:0]
+    15/26: $12\next_state[2:0]
+    16/26: $11\next_state[2:0]
+    17/26: $10\next_state[2:0]
+    18/26: $9\next_state[2:0]
+    19/26: $8\next_state[2:0]
+    20/26: $7\next_state[2:0]
+    21/26: $6\next_state[2:0]
+    22/26: $5\next_state[2:0]
+    23/26: $4\next_state[2:0]
+    24/26: $3\next_state[2:0]
+    25/26: $2\next_state[2:0]
+    26/26: $1\next_state[2:0]
+Creating decoders for process `\railway_signal_system.$proc$railway.v:56$3'.
+     1/1: $0\clearance_counter[3:0]
+Creating decoders for process `\railway_signal_system.$proc$railway.v:44$1'.
+     1/1: $0\current_state[2:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\railway_signal_system.\signal_main' from process `\railway_signal_system.$proc$railway.v:214$26'.
+No latch inferred for signal `\railway_signal_system.\signal_loop' from process `\railway_signal_system.$proc$railway.v:214$26'.
+No latch inferred for signal `\railway_signal_system.\next_state' from process `\railway_signal_system.$proc$railway.v:82$13'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\railway_signal_system.\clearance_counter' using process `\railway_signal_system.$proc$railway.v:56$3'.
+  created $dff cell `$procdff$366' with positive edge clock.
+Creating register for signal `\railway_signal_system.\current_state' using process `\railway_signal_system.$proc$railway.v:44$1'.
+  created $dff cell `$procdff$367' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\railway_signal_system.$proc$railway.v:214$26'.
+Removing empty process `railway_signal_system.$proc$railway.v:214$26'.
+Found and cleaned up 26 empty switches in `\railway_signal_system.$proc$railway.v:82$13'.
+Removing empty process `railway_signal_system.$proc$railway.v:82$13'.
+Found and cleaned up 4 empty switches in `\railway_signal_system.$proc$railway.v:56$3'.
+Removing empty process `railway_signal_system.$proc$railway.v:56$3'.
+Found and cleaned up 1 empty switch in `\railway_signal_system.$proc$railway.v:44$1'.
+Removing empty process `railway_signal_system.$proc$railway.v:44$1'.
+Cleaned up 32 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module railway_signal_system.
+<suppressed ~18 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module railway_signal_system.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\railway_signal_system'.
+<suppressed ~111 debug messages>
+Removed a total of 37 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \railway_signal_system..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$264.
+    dead port 1/2 on $mux $procmux$262.
+    dead port 2/2 on $mux $procmux$250.
+    dead port 1/2 on $mux $procmux$248.
+    dead port 2/2 on $mux $procmux$245.
+    dead port 2/2 on $mux $procmux$233.
+    dead port 1/2 on $mux $procmux$231.
+    dead port 2/2 on $mux $procmux$228.
+    dead port 1/2 on $mux $procmux$225.
+    dead port 2/2 on $mux $procmux$213.
+    dead port 2/2 on $mux $procmux$203.
+    dead port 1/2 on $mux $procmux$201.
+    dead port 2/2 on $mux $procmux$190.
+    dead port 1/2 on $mux $procmux$188.
+    dead port 2/2 on $mux $procmux$185.
+    dead port 2/2 on $mux $procmux$174.
+    dead port 1/2 on $mux $procmux$172.
+    dead port 2/2 on $mux $procmux$169.
+    dead port 1/2 on $mux $procmux$166.
+    dead port 2/2 on $mux $procmux$155.
+    dead port 2/2 on $mux $procmux$146.
+    dead port 1/2 on $mux $procmux$144.
+    dead port 2/2 on $mux $procmux$134.
+    dead port 1/2 on $mux $procmux$132.
+    dead port 2/2 on $mux $procmux$129.
+    dead port 2/2 on $mux $procmux$119.
+    dead port 2/2 on $mux $procmux$111.
+    dead port 2/2 on $mux $procmux$341.
+    dead port 1/2 on $mux $procmux$109.
+    dead port 2/2 on $mux $procmux$100.
+    dead port 2/2 on $mux $procmux$93.
+    dead port 1/2 on $mux $procmux$91.
+    dead port 2/2 on $mux $procmux$83.
+    dead port 2/2 on $mux $procmux$329.
+    dead port 2/2 on $mux $procmux$77.
+    dead port 1/2 on $mux $procmux$75.
+    dead port 2/2 on $mux $procmux$68.
+    dead port 1/2 on $mux $procmux$327.
+    dead port 2/2 on $mux $procmux$63.
+    dead port 1/2 on $mux $procmux$61.
+    dead port 2/2 on $mux $procmux$55.
+    dead port 2/2 on $mux $procmux$314.
+    dead port 1/2 on $mux $procmux$53.
+    dead port 1/2 on $mux $procmux$50.
+    dead port 2/2 on $mux $procmux$44.
+    dead port 1/2 on $mux $procmux$42.
+    dead port 1/2 on $mux $procmux$39.
+    dead port 1/2 on $mux $procmux$36.
+    dead port 1/2 on $mux $procmux$312.
+    dead port 1/2 on $mux $procmux$309.
+    dead port 2/2 on $mux $procmux$296.
+    dead port 1/2 on $mux $procmux$294.
+    dead port 1/2 on $mux $procmux$291.
+    dead port 1/2 on $mux $procmux$288.
+    dead port 2/2 on $mux $procmux$275.
+Removed 55 multiplexer ports.
+<suppressed ~3 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \railway_signal_system.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\railway_signal_system'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \railway_signal_system..
+Removed 3 unused cells and 194 unused wires.
+<suppressed ~4 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module railway_signal_system.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \railway_signal_system..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \railway_signal_system.
+    New ctrl vector for $pmux cell $procmux$343: { $eq$railway.v:64$6_Y $eq$railway.v:65$7_Y $eq$railway.v:66$9_Y $procmux$112_CMP $procmux$101_CMP $procmux$345_CMP $auto$opt_reduce.cc:134:opt_pmux$369 }
+  Optimizing cells in module \railway_signal_system.
+Performed a total of 1 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\railway_signal_system'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \railway_signal_system..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module railway_signal_system.
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \railway_signal_system..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \railway_signal_system.
+Performed a total of 0 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\railway_signal_system'.
+Removed a total of 0 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \railway_signal_system..
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module railway_signal_system.
+
+4.23. Finished OPT passes. (There is nothing left to do.)
+
+5. Executing FSM_DETECT pass (finding FSMs in design).
+Warning: Regarding the user-specified fsm_encoding attribute on railway_signal_system.current_state:
+    Users of state reg look like FSM recoding might result in larger circuit.
+
+6. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\current_state' from module `\railway_signal_system'.
+  found $dff cell for state register: $procdff$367
+  root of input selection tree: $0\current_state[2:0]
+  found reset state: 3'111 (guessed from mux tree)
+  found ctrl input: \rst_n
+  found state code: 3'111
+  found ctrl input: $auto$opt_reduce.cc:134:opt_pmux$369
+  found ctrl input: $procmux$345_CMP
+  found ctrl input: $procmux$101_CMP
+  found ctrl input: $procmux$112_CMP
+  found ctrl input: $eq$railway.v:66$9_Y
+  found ctrl input: $eq$railway.v:65$7_Y
+  found ctrl input: $eq$railway.v:64$6_Y
+  found ctrl input: \station_occupied
+  found ctrl input: $logic_and$railway.v:128$18_Y
+  found ctrl input: \train_detected_main
+  found ctrl input: \train_detected_loop
+  found state code: 3'000
+  found state code: 3'010
+  found state code: 3'001
+  found state code: 3'101
+  found state code: 3'110
+  found state code: 3'100
+  found state code: 3'011
+  found ctrl input: $ge$railway.v:116$16_Y
+  found ctrl input: \express_train
+  found ctrl output: $procmux$344_CMP
+  found ctrl output: $procmux$345_CMP
+  found ctrl output: $procmux$101_CMP
+  found ctrl output: $procmux$112_CMP
+  found ctrl output: $eq$railway.v:66$9_Y
+  found ctrl output: $eq$railway.v:65$7_Y
+  found ctrl output: $eq$railway.v:64$6_Y
+  found ctrl output: $procmux$297_CMP
+  ctrl inputs: { $auto$opt_reduce.cc:134:opt_pmux$369 $logic_and$railway.v:128$18_Y $ge$railway.v:116$16_Y \express_train \station_occupied \train_detected_loop \train_detected_main \rst_n }
+  ctrl outputs: { $procmux$345_CMP $procmux$344_CMP $procmux$297_CMP $procmux$112_CMP $procmux$101_CMP $eq$railway.v:66$9_Y $eq$railway.v:65$7_Y $eq$railway.v:64$6_Y $0\current_state[2:0] }
+  transition:      3'000 8'-------0 ->      3'111 11'00100000111
+  transition:      3'000 8'-0--0001 ->      3'000 11'00100000000
+  transition:      3'000 8'-0--0101 ->      3'010 11'00100000010
+  transition:      3'000 8'-0--0-11 ->      3'001 11'00100000001
+  transition:      3'000 8'-1--0--1 ->      3'101 11'00100000101
+  transition:      3'000 8'----1--1 ->      3'111 11'00100000111
+  transition:      3'100 8'-------0 ->      3'111 11'00001000111
+  transition:      3'100 8'----00-1 ->      3'111 11'00001000111
+  transition:      3'100 8'----01-1 ->      3'100 11'00001000100
+  transition:      3'100 8'----1--1 ->      3'111 11'00001000111
+  transition:      3'010 8'-------0 ->      3'111 11'00000010111
+  transition:      3'010 8'----00-1 ->      3'111 11'00000010111
+  transition:      3'010 8'-00-01-1 ->      3'010 11'00000010010
+  transition:      3'010 8'-01-01-1 ->      3'100 11'00000010100
+  transition:      3'010 8'-1--01-1 ->      3'101 11'00000010101
+  transition:      3'010 8'----1--1 ->      3'111 11'00000010111
+  transition:      3'110 8'-------0 ->      3'111 11'10000000111
+  transition:      3'110 8'----0-01 ->      3'111 11'10000000111
+  transition:      3'110 8'----0-11 ->      3'110 11'10000000110
+  transition:      3'110 8'----1--1 ->      3'111 11'10000000111
+  transition:      3'001 8'-------0 ->      3'111 11'00000001111
+  transition:      3'001 8'----0-01 ->      3'111 11'00000001111
+  transition:      3'001 8'--000-11 ->      3'001 11'00000001001
+  transition:      3'001 8'--100-11 ->      3'011 11'00000001011
+  transition:      3'001 8'---10-11 ->      3'101 11'00000001101
+  transition:      3'001 8'----1--1 ->      3'111 11'00000001111
+  transition:      3'101 8'-------0 ->      3'111 11'00000100111
+  transition:      3'101 8'----0-01 ->      3'111 11'00000100111
+  transition:      3'101 8'--0-0-11 ->      3'101 11'00000100101
+  transition:      3'101 8'--1-0-11 ->      3'110 11'00000100110
+  transition:      3'101 8'----1--1 ->      3'111 11'00000100111
+  transition:      3'011 8'-------0 ->      3'111 11'00010000111
+  transition:      3'011 8'----0-01 ->      3'111 11'00010000111
+  transition:      3'011 8'----0-11 ->      3'011 11'00010000011
+  transition:      3'011 8'----1--1 ->      3'111 11'00010000111
+  transition:      3'111 8'-------0 ->      3'111 11'01000000111
+  transition:      3'111 8'-0--0001 ->      3'000 11'01000000000
+  transition:      3'111 8'-0--0101 ->      3'010 11'01000000010
+  transition:      3'111 8'-0--0-11 ->      3'001 11'01000000001
+  transition:      3'111 8'-1--0--1 ->      3'101 11'01000000101
+  transition:      3'111 8'----1--1 ->      3'111 11'01000000111
+
+7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\current_state$370' from module `railway_signal_system':
+-------------------------------------
+
+  Information on FSM $fsm$\current_state$370 (\current_state):
+
+  Number of input signals:    8
+  Number of output signals:  11
+  Number of state bits:       3
+
+  Input signals:
+    0: \rst_n
+    1: \train_detected_main
+    2: \train_detected_loop
+    3: \station_occupied
+    4: \express_train
+    5: $ge$railway.v:116$16_Y
+    6: $logic_and$railway.v:128$18_Y
+    7: $auto$opt_reduce.cc:134:opt_pmux$369
+
+  Output signals:
+    0: $0\current_state[2:0] [0]
+    1: $0\current_state[2:0] [1]
+    2: $0\current_state[2:0] [2]
+    3: $eq$railway.v:64$6_Y
+    4: $eq$railway.v:65$7_Y
+    5: $eq$railway.v:66$9_Y
+    6: $procmux$101_CMP
+    7: $procmux$112_CMP
+    8: $procmux$297_CMP
+    9: $procmux$344_CMP
+   10: $procmux$345_CMP
+
+  State encoding:
+    0:      3'000
+    1:      3'100
+    2:      3'010
+    3:      3'110
+    4:      3'001
+    5:      3'101
+    6:      3'011
+    7:      3'111  <RESET STATE>
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 8'-------0   ->     7 11'00100000111
+      1:     0 8'-0--0001   ->     0 11'00100000000
+      2:     0 8'-0--0101   ->     2 11'00100000010
+      3:     0 8'-0--0-11   ->     4 11'00100000001
+      4:     0 8'-1--0--1   ->     5 11'00100000101
+      5:     0 8'----1--1   ->     7 11'00100000111
+      6:     1 8'-------0   ->     7 11'00001000111
+      7:     1 8'----00-1   ->     7 11'00001000111
+      8:     1 8'----01-1   ->     1 11'00001000100
+      9:     1 8'----1--1   ->     7 11'00001000111
+     10:     2 8'-------0   ->     7 11'00000010111
+     11:     2 8'----00-1   ->     7 11'00000010111
+     12:     2 8'-00-01-1   ->     2 11'00000010010
+     13:     2 8'-01-01-1   ->     1 11'00000010100
+     14:     2 8'-1--01-1   ->     5 11'00000010101
+     15:     2 8'----1--1   ->     7 11'00000010111
+     16:     3 8'-------0   ->     7 11'10000000111
+     17:     3 8'----0-01   ->     7 11'10000000111
+     18:     3 8'----0-11   ->     3 11'10000000110
+     19:     3 8'----1--1   ->     7 11'10000000111
+     20:     4 8'-------0   ->     7 11'00000001111
+     21:     4 8'----0-01   ->     7 11'00000001111
+     22:     4 8'--000-11   ->     4 11'00000001001
+     23:     4 8'--100-11   ->     6 11'00000001011
+     24:     4 8'---10-11   ->     5 11'00000001101
+     25:     4 8'----1--1   ->     7 11'00000001111
+     26:     5 8'-------0   ->     7 11'00000100111
+     27:     5 8'----0-01   ->     7 11'00000100111
+     28:     5 8'--0-0-11   ->     5 11'00000100101
+     29:     5 8'--1-0-11   ->     3 11'00000100110
+     30:     5 8'----1--1   ->     7 11'00000100111
+     31:     6 8'-------0   ->     7 11'00010000111
+     32:     6 8'----0-01   ->     7 11'00010000111
+     33:     6 8'----0-11   ->     6 11'00010000011
+     34:     6 8'----1--1   ->     7 11'00010000111
+     35:     7 8'-------0   ->     7 11'01000000111
+     36:     7 8'-0--0001   ->     0 11'01000000000
+     37:     7 8'-0--0101   ->     2 11'01000000010
+     38:     7 8'-0--0-11   ->     4 11'01000000001
+     39:     7 8'-1--0--1   ->     5 11'01000000101
+     40:     7 8'----1--1   ->     7 11'01000000111
+
+-------------------------------------
+
+8. Executing FSM_EXPORT pass (exporting FSMs in KISS2 file format).
+
+Exporting FSM `$fsm$\current_state$370' from module `\railway_signal_system' to file `railway_fsm.kiss2'.
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: 0af995d1ce, CPU: user 0.03s system 0.00s, MEM: 10.67 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 29% 5x opt_expr (0 sec), 12% 4x opt_merge (0 sec), ...
