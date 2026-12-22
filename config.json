@@ -1,0 +1,13 @@
+{
+  "DESIGN_NAME": "railway_signal_system",
+  "VERILOG_FILES": [
+    "dir::rtl/railway.v"
+  ],
+  "VERILOG_INCLUDE_DIRS": [
+    "dir::rtl"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 100,
+  "FP_CORE_UTIL": 35,
+  "PL_TARGET_DENSITY_PCT": 45
+}
